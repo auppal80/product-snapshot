@@ -16,6 +16,7 @@ const requestSchema = {
       additionalProperties: { type: ["string", "number"], maxLength: 200 },
     },
     render: { type: "boolean" },
+    interact: { type: "boolean" },
   },
 } as const;
 
@@ -37,6 +38,10 @@ export function buildApp(service: SnapshotService, { logger = false } = {}): Fas
     {
       schema: { body: requestSchema },
       preHandler: async (request, reply) => {
+        const { interact, selected = {} } = request.body;
+        if (interact && Object.keys(selected).length === 0) {
+          return reply.code(400).send(errorBody("invalid_request", "interact needs at least one selected option"));
+        }
         try {
           parseHttpUrl(request.body.url);
         } catch (error) {

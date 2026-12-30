@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cinder Boots</title>
+<meta property="og:type" content="product">
+<meta property="og:title" content="Cinder Boots">
+<meta property="og:description" content="Leather walking boots.">
+</head>
+<body>
+<h1>Cinder Boots</h1>
+<form>
+  <label for="c">Choose a colour</label>
+  <select id="c" name="attribute_pa_color">
+    <option value="">Choose an option</option><option>Black</option><option>Tan</option>
+  </select>
+  <label for="s">Size</label>
+  <select id="s"><option value="">Choose an option</option></select>
+  <span id="price">£120.00</span>
+  <p id="stock"></p>
+  <button type="submit" disabled>Add to basket</button>
+</form>
+<script>
+  // Sizes depend on the color, so the size list is empty until a color is chosen.
+  const sizes = { Black: ["8", "9 - Sold out"], Tan: ["8"] };
+  const color = document.querySelector("#c");
+  const size = document.querySelector("#s");
+  const button = document.querySelector("button");
+  color.onchange = () => {
+    size.length = 1;
+    for (const label of sizes[color.value] ?? []) size.add(new Option(label));
+    button.disabled = true;
+  };
+  size.onchange = () => {
+    const soldOut = size.value.includes("Sold out");
+    document.querySelector("#price").textContent = color.value === "Tan" ? "£130.00" : "£120.00";
+    document.querySelector("#stock").textContent = soldOut ? "Out of stock" : "In stock";
+    button.disabled = soldOut || !size.value;
+  };
+</script>
+</body>
+</html>

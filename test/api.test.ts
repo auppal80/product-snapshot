@@ -35,6 +35,14 @@ describe("POST /v1/snapshots", () => {
     expect(store.requests.filter((path) => path === "/variant-group")).toHaveLength(1);
   });
 
+  it("chooses options on the page, and caches each selection separately", async () => {
+    const ask = (color: string) =>
+      post({ url: `${store.origin}/swatch-store`, selected: { color, size: "M" }, interact: true });
+    const [blue, red] = await Promise.all([ask("Blue"), ask("Red")]);
+    expect([blue.body.data.selection.status, red.body.data.selection.status]).toEqual(["in_stock", "out_of_stock"]);
+    expect((await ask("Blue")).body.meta.cached).toBe(true);
+  }, 30_000);
+
   it("follows redirects on the allowed host and answers 200 when a page has no product", async () => {
     const moved = await post({ url: `${store.origin}/moved` });
     expect(moved.body.data).toMatchObject({ url: `${store.origin}/single-product`, product: { name: "Tidepool Mug" } });
@@ -58,6 +66,7 @@ describe("POST /v1/snapshots", () => {
     [{ url: 5 }],
     [{ url: "http://a.example", extra: 1 }],
     [{ url: "http://a.example", selected: { color: ["Red"] } }],
+    [{ url: "http://a.example", interact: true }],
     ["{broken"],
   ])("rejects %j as invalid", async (payload) => {
     const { status, body } = await post(payload);

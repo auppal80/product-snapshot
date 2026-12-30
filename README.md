@@ -12,7 +12,7 @@ Needs Node.js 22.12 or later.
 
 ```sh
 npm install
-npx playwright install chromium   # only for "render": true and its tests
+npx playwright install chromium   # for "interact", "render" and their tests
 npm run demo
 ```
 
@@ -56,6 +56,7 @@ The response, with `product` shortened:
 |---|---|---|
 | `url` | string, required | Absolute http(s) URL of the product page |
 | `selected` | object | Chosen options, such as `{"color": "Red", "size": "M"}`. `sku` works too |
+| `interact` | boolean | Open the page in headless Chromium, choose the `selected` options on it, and report the price and availability it then shows |
 | `render` | boolean | Run the page's JavaScript in headless Chromium first. Slower; for pages that add their product data with scripts |
 
 Success is `{ "data", "meta" }`. Every failure is `{ "error": { "code", "message" } }`:
@@ -69,6 +70,23 @@ Success is `{ "data", "meta" }`. Every failure is `{ "error": { "code", "message
 | 503 | `busy` | Too many loads are waiting |
 
 A page that loads but has no usable product data is a 200 with `product: null` and the reason in `selection`.
+
+#### Choosing options on the page
+
+By default the answer comes from the product data the page publishes. With `"interact": true` it comes from the page itself:
+
+```sh
+curl -s http://127.0.0.1:3000/v1/snapshots \
+  -H 'content-type: application/json' \
+  -d '{"url":"http://127.0.0.1:4100/swatch-store","selected":{"color":"Blue","size":"M"},"interact":true}'
+```
+
+- It understands dropdowns, radio buttons, and button groups with ARIA roles. Swatches marked only by CSS classes are not recognized yet.
+- It clicks option pickers only, never "Add to cart" or anything else.
+- After each choice it waits for the page's data requests, then checks that every option is still selected.
+- The result is `unknown` if a picker is missing or disabled without explanation, if the page asks for another option, or if its signs conflict.
+- `selection.variant` holds the options chosen and the price shown. `product` still holds what the page publishes. If the two disagree about stock, `warnings` says so.
+- Button and stock wording is recognized in English only.
 
 `GET /health` returns `{ "data": { "status": "ok" } }`.
 
@@ -91,7 +109,7 @@ To run without the demo: `npm run build`, then `npm start`.
 |---|---|
 | `in_stock` | The matching variant is listed as `InStock`, `LimitedAvailability` or `OnlineOnly` |
 | `out_of_stock` | It is listed as `OutOfStock` or `SoldOut` |
-| `not_offered` | The page publishes a variant list (`hasVariant`) and the selection is not in it, or the variant is `Discontinued` |
+| `not_offered` | With `interact`, the option is missing from the page's picker. Otherwise, the page publishes a variant list (`hasVariant`) and the selection is not in it, or the variant is `Discontinued` |
 | `unknown` | Anything else, including `PreOrder`, `BackOrder` and `InStoreOnly` |
 
 - If a selection matches several variants, it gets a status only when they all agree.
@@ -107,6 +125,8 @@ POST /v1/snapshots
   api/service.ts      cache and concurrency limit around loading and reading a page
     fetch-page.ts       plain HTTP: timeout, retries, redirect checks, size limit
     browser-loader.ts   Playwright: same download rules, then runs the page's scripts
+    live-selection.ts   chooses options in the browser and judges what the page shows
+    page-options.ts     finds pickers, prices and stock signs on the page
   enrich.ts           HTML -> product -> snapshot
     jsonld.ts           finds and parses JSON-LD, follows @id references
     product.ts          picks the page's product and reads its variants
@@ -114,7 +134,7 @@ POST /v1/snapshots
     selection.ts        decides the status and the reason
 ```
 
-- **The page's data is cached, not the answer**, so different selections on one page share a single load. Simultaneous requests for a page also share it. Failures are not cached. The cache is in memory, per process.
+- **The page's data is cached, not the answer**, so different selections on one page share a single load. `interact` is the exception: each selection is cached separately. Simultaneous requests for a page also share it. Failures are not cached. The cache is in memory, per process.
 - **Retries are bounded**: two more attempts after a network error or HTTP 429, 502, 503 or 504, honoring `Retry-After`, all within one 15-second limit.
 - **The host allowlist applies to every redirect**, and to everything the browser requests. A script served from another host, such as a CDN, runs only if that host is allowed too.
 
@@ -140,7 +160,8 @@ npm run typecheck
 
 Next steps:
 
-- Read microdata, and option pickers in the HTML, for pages without JSON-LD
+- Read microdata for pages without JSON-LD
+- Recognize swatches that have no ARIA roles
 - Respect `robots.txt`
 - Run the tests in CI
 - Publish an OpenAPI description

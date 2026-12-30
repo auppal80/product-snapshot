@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Bramble Sweater</title>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Product", "name": "Bramble Sweater", "description": "Soft knitted sweater.",
+  "offers": { "@type": "Offer", "price": "50.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock" } }
+</script>
+</head>
+<body>
+<main>
+  <h1>Bramble Sweater</h1>
+  <div id="buy-box">
+    <p>Was <s>$70.00</s></p>
+    <p id="price">$50.00</p>
+    <div role="radiogroup" aria-label="Color: Red">
+      <button type="button" role="radio" aria-checked="true" aria-label="Red"></button>
+      <button type="button" role="radio" aria-checked="false" aria-label="Blue"></button>
+    </div>
+    <fieldset>
+      <legend>Size</legend>
+      <label><input type="radio" name="size" value="S" checked> S</label>
+      <label><input type="radio" name="size" value="M"> M</label>
+      <label><input type="radio" name="size" value="L"> L</label>
+    </fieldset>
+    <label>Quantity <select name="quantity"><option>1</option><option>2</option></select></label>
+    <button type="button" id="buy">Add to cart</button>
+  </div>
+  <section>
+    <h2>You may also like</h2>
+    <p>Bramble Scarf</p><p>$15.00</p><button type="button">Sold out</button>
+  </section>
+</main>
+<script>
+  // The price and button change only after a slow request, as on many real storefronts.
+  const colors = [...document.querySelectorAll("[role=radio]")];
+  const sizes = [...document.querySelectorAll("[name=size]")];
+  const buy = document.querySelector("#buy");
+  async function update() {
+    const color = colors.find((c) => c.ariaChecked === "true").ariaLabel;
+    sizes.find((s) => s.value === "L").disabled = color === "Blue";
+    const size = sizes.find((s) => s.checked).value;
+    const response = await fetch(`/stock.json?color=${color}&size=${size}`);
+    const stock = await response.json();
+    document.querySelector("#price").textContent = stock.price;
+    buy.textContent = stock.available ? "Add to cart" : "Sold out";
+    buy.disabled = !stock.available;
+  }
+  for (const button of colors) {
+    button.onclick = () => {
+      for (const other of colors) other.ariaChecked = String(other === button);
+      update();
+    };
+  }
+  for (const input of sizes) input.onchange = update;
+  buy.onclick = () => fetch("/cart-was-clicked");
+</script>
+</body>
+</html>

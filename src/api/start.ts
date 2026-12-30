@@ -12,6 +12,7 @@ export async function startApi(config: Config, { logger = true } = {}): Promise<
   const service = new SnapshotService({
     fetchPage: (url) => fetchPage(url, { allowUrl }),
     renderPage: browser.load,
+    selectOnPage: browser.select,
     cacheTtlMs: config.cacheTtlMs,
     cacheMaxEntries: 500,
     maxConcurrentLoads: config.maxConcurrentLoads,

@@ -24,8 +24,8 @@
     "typecheck": "tsc --noEmit",
     "start": "node dist/api/server.js",
     "demo": "npm run build && node scripts/demo.mjs",
-    "test": "vitest run",
-    "test:watch": "vitest"
+    "test": "node scripts/test.mjs run",
+    "test:watch": "node scripts/test.mjs"
   },
   "keywords": [
     "schema.org",

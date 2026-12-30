@@ -5,6 +5,9 @@ export type ReasonCode =
   // in_stock / out_of_stock
   | "listed_in_stock"
   | "listed_out_of_stock"
+  // the same, seen on the page after choosing the options in a browser
+  | "shown_in_stock"
+  | "shown_out_of_stock"
   // not_offered
   | "discontinued"
   | "value_not_listed"
@@ -16,6 +19,12 @@ export type ReasonCode =
   | "option_not_described"
   | "variant_data_incomplete"
   | "variant_list_not_published"
+  // unknown: the options could not be chosen on the page, or the result was not clear
+  | "option_control_not_found"
+  | "option_disabled"
+  | "selection_not_confirmed"
+  | "more_options_needed"
+  | "page_not_settled"
   // unknown: no usable product data
   | "multiple_products"
   | "no_product_data"
