@@ -1,0 +1,49 @@
+{
+  "name": "product-snapshot",
+  "version": "0.1.0",
+  "description": "REST API and library that turn a product page into structured JSON: details, variants, and the selected variant's stock status with a reason.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/api/server.js",
+    "demo": "npm run build && node scripts/demo.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "schema.org",
+    "json-ld",
+    "product",
+    "variants",
+    "availability"
+  ],
+  "dependencies": {
+    "entities": "^9.0.0",
+    "fastify": "^5.12.10",
+    "htmlparser2": "^12.0.0",
+    "playwright": "^1.66.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}

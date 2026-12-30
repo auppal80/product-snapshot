@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tidepool Mug</title>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    { "@type": "BreadcrumbList", "itemListElement": [{ "@type": "ListItem", "position": 1, "name": "Kitchen" }] },
+    { "@type": "Organization", "@id": "#seller", "name": "Example Kitchenware" },
+    { "@type": "WebPage", "mainEntity": { "@id": "#mug" } },
+    {
+      "@type": "Product", "@id": "#mug", "name": "Tidepool Mug", "description": "Stoneware mug, 350 ml.",
+      "sku": "MUG-1", "gtin13": "0000000000017", "color": "Sea green",
+      "image": [{ "@type": "ImageObject", "url": "/images/mug.jpg" }],
+      "offers": { "@type": "Offer", "price": "14.00", "priceCurrency": "EUR", "availability": "InStock", "seller": { "@id": "#seller" } },
+      "isRelatedTo": { "@type": "Product", "name": "Tidepool Bowl", "offers": { "@type": "Offer", "availability": "OutOfStock" } }
+    }
+  ]
+}
+</script>
+</head>
+<body><h1>Tidepool Mug</h1></body>
+</html>

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Loading</title></head>
+<body>
+<div id="app"></div>
+<script>
+  // This storefront sends an empty page and adds its product data with JavaScript.
+  setTimeout(() => {
+    const data = document.createElement("script");
+    data.type = "application/ld+json";
+    data.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Product",
+      name: "Orchard Stool",
+      sku: "STOOL-1",
+      offers: { "@type": "Offer", price: 60, priceCurrency: "USD", availability: "https://schema.org/InStock" },
+    });
+    document.head.append(data);
+  }, 50);
+</script>
+</body>
+</html>
