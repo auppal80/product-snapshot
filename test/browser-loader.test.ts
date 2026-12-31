@@ -2,13 +2,16 @@ import { afterAll, beforeAll, expect, it } from "vitest";
 import { createBrowserLoader, enrich, type BrowserLoader } from "../src/index.js";
 import { startDemoStore } from "../scripts/demo-store.mjs";
 
-// Needs Chromium: npx playwright install chromium
+// Needs Chromium (npx playwright install chromium), or SNAPSHOT_BROWSER=chrome to use installed Chrome
 let store: Awaited<ReturnType<typeof startDemoStore>>;
 let browser: BrowserLoader;
 
 beforeAll(async () => {
   store = await startDemoStore();
-  browser = createBrowserLoader({ allowUrl: (url) => url.host === store.host });
+  browser = createBrowserLoader({
+    allowUrl: (url) => url.host === store.host,
+    browser: process.env["SNAPSHOT_BROWSER"],
+  });
 });
 afterAll(async () => {
   await browser.close();

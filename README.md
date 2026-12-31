@@ -48,6 +48,23 @@ The response, with `product` shortened:
 }
 ```
 
+## Working offline
+
+Only installing the packages needs a network, or an npm mirror. The demo and the tests use made-up pages served from localhost, so they run with no internet access.
+
+Playwright normally downloads its own browser. To use an installed Chrome instead, skip that download and set `SNAPSHOT_BROWSER`:
+
+```sh
+npm ci
+export SNAPSHOT_BROWSER=chrome   # or a full path, such as /usr/bin/chromium
+npm test
+npm run demo
+```
+
+In PowerShell, write `$env:SNAPSHOT_BROWSER = "chrome"`.
+
+If npm uses a mirror, it must have the versions in `package-lock.json`.
+
 ## API
 
 ### `POST /v1/snapshots`
@@ -98,6 +115,7 @@ curl -s http://127.0.0.1:3000/v1/snapshots \
 | `HOST`, `PORT` | `127.0.0.1`, `3000` | Where to listen |
 | `CACHE_TTL_SECONDS` | `300` | How long a page's data is reused; `0` turns caching off |
 | `MAX_CONCURRENT_LOADS` | `4` | Pages loaded at the same time; up to 50 more wait |
+| `SNAPSHOT_BROWSER` | the one Playwright downloads | Installed browser to use: `chrome`, or a full path to Chrome or Chromium |
 
 To run without the demo: `npm run build`, then `npm start`.
 

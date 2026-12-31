@@ -1,4 +1,4 @@
-import { chromium, type Browser, type Page } from "playwright";
+import { chromium, type Browser, type LaunchOptions, type Page } from "playwright";
 import { parseHttpUrl, readPage, toSnapshot } from "./enrich.js";
 import { fetchPage } from "./fetch-page.js";
 import { selectOnPage, type LiveResult } from "./live-selection.js";
@@ -17,6 +17,11 @@ export interface BrowserLoader {
 }
 
 export interface BrowserLoaderOptions extends LoadOptions {
+  /**
+   * An installed browser to use instead of the one Playwright downloads: a channel
+   * such as "chrome", or the full path of a Chrome or Chromium program.
+   */
+  browser?: string | undefined;
   /** Limit for running the page's scripts, on top of `timeoutMs` for the download. Default 10000. */
   renderTimeoutMs?: number;
   /** How long to wait for scripts to add JSON-LD once the page has loaded. Default 3000. */
@@ -34,7 +39,7 @@ export function createBrowserLoader(options: BrowserLoaderOptions = {}): Browser
 
   async function getBrowser(): Promise<Browser> {
     if (browser && !(await browser.then((b) => b.isConnected(), () => false))) browser = null;
-    return (browser ??= chromium.launch());
+    return (browser ??= chromium.launch(launchOptions(options.browser)));
   }
 
   async function withPage<T>(
@@ -87,6 +92,11 @@ export function createBrowserLoader(options: BrowserLoaderOptions = {}): Browser
       await running?.then((b) => b.close(), () => undefined);
     },
   };
+}
+
+function launchOptions(browser: string | undefined): LaunchOptions {
+  if (!browser) return {};
+  return /[\\/]/.test(browser) ? { executablePath: browser } : { channel: browser };
 }
 
 /** Keeps the published product details, but takes the selection from what the page showed. */

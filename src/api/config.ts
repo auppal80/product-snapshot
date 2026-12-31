@@ -5,6 +5,8 @@ export interface Config {
   allowedHosts: ReadonlySet<string>;
   cacheTtlMs: number;
   maxConcurrentLoads: number;
+  /** Installed browser to use; undefined means the one Playwright downloads. */
+  browser: string | undefined;
 }
 
 export function readConfig(env: Record<string, string | undefined>): Config {
@@ -19,6 +21,7 @@ export function readConfig(env: Record<string, string | undefined>): Config {
     ),
     cacheTtlMs: integer(env, "CACHE_TTL_SECONDS", 300, 0, 86_400) * 1000,
     maxConcurrentLoads: integer(env, "MAX_CONCURRENT_LOADS", 4, 1, 64),
+    browser: env["SNAPSHOT_BROWSER"]?.trim() || undefined,
   };
 }
 

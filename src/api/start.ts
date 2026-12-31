@@ -8,7 +8,7 @@ import { SnapshotService } from "./service.js";
 /** Wires the real loaders to the API and starts listening. Closing the app closes the browser. */
 export async function startApi(config: Config, { logger = true } = {}): Promise<FastifyInstance> {
   const allowUrl = (url: URL): boolean => config.allowedHosts.has(url.host);
-  const browser = createBrowserLoader({ allowUrl });
+  const browser = createBrowserLoader({ allowUrl, browser: config.browser });
   const service = new SnapshotService({
     fetchPage: (url) => fetchPage(url, { allowUrl }),
     renderPage: browser.load,

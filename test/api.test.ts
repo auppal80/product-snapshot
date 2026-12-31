@@ -9,7 +9,7 @@ let api: FastifyInstance;
 
 beforeAll(async () => {
   store = await startDemoStore();
-  api = await startApi(readConfig({ PORT: "0", ALLOWED_HOSTS: store.host }), { logger: false });
+  api = await startApi(readConfig({ ...process.env, PORT: "0", ALLOWED_HOSTS: store.host }), { logger: false });
 });
 afterAll(async () => {
   await api.close();
@@ -83,4 +83,5 @@ it("uses the same error shape for unknown routes", async () => {
 it("rejects bad configuration", () => {
   expect(() => readConfig({ PORT: "abc" })).toThrow("PORT");
   expect(readConfig({}).allowedHosts.size).toBe(0);
+  expect(readConfig({}).browser).toBeUndefined();
 });
