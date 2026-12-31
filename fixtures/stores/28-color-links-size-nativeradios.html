@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Fallow Backpack</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Fallow Backpack","description":"Roll-top backpack with a padded back.","offers":{"@type":"AggregateOffer","lowPrice":74,"priceCurrency":"USD"}}</script>
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.pdp-row { display: flex; gap: 6px; }
+.pdp-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.pdp-on, .active, .current { outline: 2px solid #000; }
+.pdp-off { opacity: 0.4; }
+.pdp-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<aside><p>Today only: Travel Pouch</p><p>$9.00</p><button type="button">Add to cart</button></aside>
+<main><h1>Fallow Backpack</h1><div id="pdp-one"></div><div id="pdp-two"></div><p><del>$114.00</del> <span id="pdp-price"></span></p><p id="pdp-stock"></p><button type="button" id="pdp-buy"></button><p>Roll-top backpack with a padded back.</p></main>
+<script>
+const pickers = {
+links(host, p) {
+    host.innerHTML = `<h4>${p.name}</h4><ul class="${p.c}-list">${p.values
+      .map((v, i) => `<li${i === p.selected ? ' class="current"' : ""}><a href="#">${v.label}</a></li>`)
+      .join("")}</ul>`;
+    host.querySelectorAll("a").forEach((el, i) => {
+      el.onclick = (event) => {
+        event.preventDefault();
+        p.pick(i);
+      };
+    });
+  },
+nativeRadios(host, p) {
+    host.innerHTML = `<fieldset class="${p.c}-set"><legend>${p.name}</legend>${p.values
+      .map((v, i) => `<label><input type="radio" name="${p.c}-${p.name}"${i === p.selected ? " checked" : ""}> ${v.label}</label>`)
+      .join("")}</fieldset>`;
+    host.querySelectorAll("input").forEach((el, i) => (el.onchange = () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"pdp","options":[{"name":"Color","kind":"links"},{"name":"Size","kind":"nativeRadios"}],"variants":[["Ink","20 L",74,true],["Ink","28 L",77,true],["Slate","15 L",78,true],["Slate","28 L",81,true],["Clay","15 L",82,true],["Clay","20 L",85,false]],"from":74,"preselect":true,"delay":0,"soldOutAs":"button","money":"$#","buyText":"Add to bag"}, pickers);
+</script>
+</body>
+</html>

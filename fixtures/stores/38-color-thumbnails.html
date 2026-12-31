@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heath Backpack</title>
+<meta property="og:type" content="product">
+<meta property="og:title" content="Heath Backpack">
+<meta property="og:description" content="Roll-top backpack with a padded back.">
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.prod-row { display: flex; gap: 6px; }
+.prod-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.prod-on, .active, .current { outline: 2px solid #000; }
+.prod-off { opacity: 0.4; }
+.prod-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<main><div class="prod-gallery"><button type="button">Previous photo</button><button type="button">Next photo</button></div>
+<h1>Heath Backpack</h1><a href="#reviews">4.6 (212 reviews)</a><p><span id="prod-price"></span></p>
+<div id="prod-one"></div>
+<a href="#size-guide">Size guide</a>
+<div class="prod-qty">Qty <button type="button">-</button><input value="1" aria-label="Quantity"><button type="button">+</button></div>
+<button type="button">Add to wishlist</button><p id="prod-stock"></p><button type="button" id="prod-buy"></button><p>Roll-top backpack with a padded back.</p></main>
+<script>
+const pickers = {
+thumbnails(host, p) {
+    host.innerHTML = `<div class="${p.c}-cap">Choose ${p.name.toLowerCase()}</div><div class="${p.c}-row">${p.values
+      .map((v, i) => {
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect width='40' height='40' fill='hsl(${i * 70},45%,60%)'/></svg>`;
+        return `<span class="${p.c}-th${i === p.selected ? " active" : ""}"><img width="40" height="40" alt="${v.label}" src="data:image/svg+xml,${encodeURIComponent(svg)}"></span>`;
+      })
+      .join("")}</div>`;
+    host.querySelectorAll("span").forEach((el, i) => (el.onclick = () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"prod","options":[{"name":"Color","kind":"thumbnails"}],"variants":[["Clay",null,74,true],["Rust",null,78,false],["Ink",null,82,false]],"from":74,"preselect":false,"delay":0,"soldOutAs":"button","money":"€#","buyText":"Add to basket"}, pickers);
+</script>
+</body>
+</html>

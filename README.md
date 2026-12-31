@@ -169,6 +169,18 @@ const offline = enrichHtml(html, "https://shop.example/jacket", { color: "Red" }
 
 `enrich` accepts any http(s) URL unless you pass `allowUrl`. Pass one if URLs come from other people.
 
+## Test stores
+
+[`fixtures/stores`](fixtures/stores) holds 50 fictional product pages, written by [`scripts/make-stores.mjs`](scripts/make-stores.mjs):
+
+- 36 have two options, and choosing the first changes the choices in the second. In 15 of them the first is a dropdown.
+- 14 have one option: 7 a color, 7 a size.
+- They combine 8 kinds of picker with 7 page layouts. Some pages update slowly, open with a pop-up, or show other products with their own buy buttons.
+
+`answers.json` lists the price and stock status of every variant, and `test/stores.test.ts` checks each page against it. The `interact` mode does not yet recognize every kind of picker used in them.
+
+`npm run demo` serves them too, for example at `http://127.0.0.1:4100/stores/37-color-menu`.
+
 ## Development
 
 ```sh

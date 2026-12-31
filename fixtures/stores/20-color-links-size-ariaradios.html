@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dapple Pullover</title>
+<meta property="og:type" content="product">
+<meta property="og:title" content="Dapple Pullover">
+<meta property="og:description" content="Knitted pullover with ribbed cuffs.">
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.zq-row { display: flex; gap: 6px; }
+.zq-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.zq-on, .active, .current { outline: 2px solid #000; }
+.zq-off { opacity: 0.4; }
+.zq-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<main><div class="zq-gallery"><button type="button">Previous photo</button><button type="button">Next photo</button></div>
+<h1>Dapple Pullover</h1><a href="#reviews">4.6 (212 reviews)</a><p><span id="zq-price"></span></p>
+<div id="zq-one"></div><div id="zq-two"></div>
+<a href="#size-guide">Size guide</a>
+<div class="zq-qty">Qty <button type="button">-</button><input value="1" aria-label="Quantity"><button type="button">+</button></div>
+<button type="button">Add to wishlist</button><p id="zq-stock"></p><button type="button" id="zq-buy"></button><p>Knitted pullover with ribbed cuffs.</p></main>
+<script>
+const pickers = {
+links(host, p) {
+    host.innerHTML = `<h4>${p.name}</h4><ul class="${p.c}-list">${p.values
+      .map((v, i) => `<li${i === p.selected ? ' class="current"' : ""}><a href="#">${v.label}</a></li>`)
+      .join("")}</ul>`;
+    host.querySelectorAll("a").forEach((el, i) => {
+      el.onclick = (event) => {
+        event.preventDefault();
+        p.pick(i);
+      };
+    });
+  },
+ariaRadios(host, p) {
+    host.innerHTML = `<div role="radiogroup" aria-label="${p.name}" class="${p.c}-row">${p.values
+      .map((v, i) => `<button type="button" role="radio" aria-checked="${i === p.selected}">${v.label}</button>`)
+      .join("")}</div>`;
+    host.querySelectorAll("button").forEach((el, i) => (el.onclick = () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"zq","options":[{"name":"Color","kind":"links"},{"name":"Size","kind":"ariaRadios"}],"variants":[["Slate","S",48,true],["Slate","M",51,false],["Slate","L",54,true],["Slate","XL",57,true],["Ink","XS",52,true],["Ink","M",55,true],["Ink","L",58,false],["Ink","XL",61,false],["Oat","XS",56,false],["Oat","S",59,false],["Oat","L",62,true],["Oat","XL",65,false]],"from":48,"preselect":true,"delay":250,"soldOutAs":"button","money":"$#","buyText":"Add to basket"}, pickers);
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Alder Trail Shoe</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Alder Trail Shoe","description":"Lightweight shoe for dry paths.","offers":{"@type":"AggregateOffer","lowPrice":92,"priceCurrency":"GBP"}}</script>
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.x7-row { display: flex; gap: 6px; }
+.x7-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.x7-on, .active, .current { outline: 2px solid #000; }
+.x7-off { opacity: 0.4; }
+.x7-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<main><div class="x7-gallery"><button type="button">Previous photo</button><button type="button">Next photo</button></div>
+<h1>Alder Trail Shoe</h1><a href="#reviews">4.6 (212 reviews)</a><p><span id="x7-price"></span></p>
+<div id="x7-one"></div><div id="x7-two"></div>
+<a href="#size-guide">Size guide</a>
+<div class="x7-qty">Qty <button type="button">-</button><input value="1" aria-label="Quantity"><button type="button">+</button></div>
+<button type="button">Add to wishlist</button><p id="x7-stock"></p><button type="button" id="x7-buy"></button><p>Lightweight shoe for dry paths.</p></main>
+<script>
+const pickers = {
+ariaRadios(host, p) {
+    host.innerHTML = `<div role="radiogroup" aria-label="${p.name}" class="${p.c}-row">${p.values
+      .map((v, i) => `<button type="button" role="radio" aria-checked="${i === p.selected}">${v.label}</button>`)
+      .join("")}</div>`;
+    host.querySelectorAll("button").forEach((el, i) => (el.onclick = () => p.pick(i)));
+  },
+links(host, p) {
+    host.innerHTML = `<h4>${p.name}</h4><ul class="${p.c}-list">${p.values
+      .map((v, i) => `<li${i === p.selected ? ' class="current"' : ""}><a href="#">${v.label}</a></li>`)
+      .join("")}</ul>`;
+    host.querySelectorAll("a").forEach((el, i) => {
+      el.onclick = (event) => {
+        event.preventDefault();
+        p.pick(i);
+      };
+    });
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"x7","options":[{"name":"Color","kind":"ariaRadios"},{"name":"Size","kind":"links"}],"variants":[["Plum","7",92,true],["Plum","8",92,true],["Plum","9",92,true],["Plum","10",92,false],["Ink","6",96,true],["Ink","8",96,true],["Ink","9",96,true],["Ink","10",96,true],["Slate","6",100,false],["Slate","7",100,false],["Slate","9",100,false],["Slate","10",100,true],["Moss","6",104,true],["Moss","7",104,true],["Moss","8",104,true],["Moss","10",104,false]],"from":92,"preselect":true,"delay":0,"soldOutAs":"message","money":"£#","buyText":"Add to bag"}, pickers);
+</script>
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ember Throw</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Ember Throw","description":"Woven throw with fringed ends.","offers":{"@type":"AggregateOffer","lowPrice":65,"priceCurrency":"EUR"}}</script>
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.x7-row { display: flex; gap: 6px; }
+.x7-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.x7-on, .active, .current { outline: 2px solid #000; }
+.x7-off { opacity: 0.4; }
+.x7-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<aside><p>Today only: Travel Pouch</p><p>$9.00</p><button type="button">Add to cart</button></aside>
+<main><h1>Ember Throw</h1><div id="x7-one"></div><div id="x7-two"></div><p><span id="x7-price"></span></p><p id="x7-stock"></p><button type="button" id="x7-buy"></button><p>Woven throw with fringed ends.</p></main>
+<script>
+const pickers = {
+thumbnails(host, p) {
+    host.innerHTML = `<div class="${p.c}-cap">Choose ${p.name.toLowerCase()}</div><div class="${p.c}-row">${p.values
+      .map((v, i) => {
+        const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='40'><rect width='40' height='40' fill='hsl(${i * 70},45%,60%)'/></svg>`;
+        return `<span class="${p.c}-th${i === p.selected ? " active" : ""}"><img width="40" height="40" alt="${v.label}" src="data:image/svg+xml,${encodeURIComponent(svg)}"></span>`;
+      })
+      .join("")}</div>`;
+    host.querySelectorAll("span").forEach((el, i) => (el.onclick = () => p.pick(i)));
+  },
+plainSwatches(host, p) {
+    const chosen = p.values[p.selected]?.label ?? "";
+    host.innerHTML = `<p class="${p.c}-cap">${p.name}: <b>${chosen}</b></p><div class="${p.c}-row">${p.values
+      .map((v, i) => `<div class="${p.c}-sw${i === p.selected ? ` ${p.c}-on` : ""}${v.soldOut ? ` ${p.c}-off` : ""}" title="${v.label}"></div>`)
+      .join("")}</div>`;
+    host.querySelectorAll("div[title]").forEach((el, i) => el.addEventListener("click", () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"x7","options":[{"name":"Color","kind":"thumbnails"},{"name":"Size","kind":"plainSwatches"}],"variants":[["Plum","Double",65,true],["Plum","King",65,true],["Clay","Single",69,false],["Clay","King",69,true],["Rust","Single",73,false],["Rust","Double",73,false]],"from":65,"preselect":false,"delay":0,"soldOutAs":"button","money":"€#","buyText":"Add to bag"}, pickers);
+</script>
+</body>
+</html>

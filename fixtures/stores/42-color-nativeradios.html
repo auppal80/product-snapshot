@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inlet Throw</title>
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.pdp-row { display: flex; gap: 6px; }
+.pdp-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.pdp-on, .active, .current { outline: 2px solid #000; }
+.pdp-off { opacity: 0.4; }
+.pdp-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<div><div><div class="pdp-t">Inlet Throw</div><div><div><div id="pdp-one"></div></div></div>
+<div><p><del>€105.00</del> <span id="pdp-price"></span></p></div><div><div><p id="pdp-stock"></p><button type="button" id="pdp-buy"></button></div></div></div><div>Woven throw with fringed ends.</div></div>
+<script>
+const pickers = {
+nativeRadios(host, p) {
+    host.innerHTML = `<fieldset class="${p.c}-set"><legend>${p.name}</legend>${p.values
+      .map((v, i) => `<label><input type="radio" name="${p.c}-${p.name}"${i === p.selected ? " checked" : ""}> ${v.label}</label>`)
+      .join("")}</fieldset>`;
+    host.querySelectorAll("input").forEach((el, i) => (el.onchange = () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"pdp","options":[{"name":"Color","kind":"nativeRadios"}],"variants":[["Oat",null,65,true],["Rust",null,69,false],["Slate",null,73,false]],"from":65,"preselect":false,"delay":0,"soldOutAs":"button","money":"€#","buyText":"Add to cart"}, pickers);
+</script>
+</body>
+</html>

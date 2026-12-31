@@ -94,7 +94,7 @@ export function createBrowserLoader(options: BrowserLoaderOptions = {}): Browser
   };
 }
 
-function launchOptions(browser: string | undefined): LaunchOptions {
+export function launchOptions(browser: string | undefined): LaunchOptions {
   if (!browser) return {};
   return /[\\/]/.test(browser) ? { executablePath: browser } : { channel: browser };
 }

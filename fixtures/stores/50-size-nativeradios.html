@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Juniper Pullover</title>
+<meta property="og:type" content="product">
+<meta property="og:title" content="Juniper Pullover">
+<meta property="og:description" content="Knitted pullover with ribbed cuffs.">
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.x7-row { display: flex; gap: 6px; }
+.x7-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.x7-on, .active, .current { outline: 2px solid #000; }
+.x7-off { opacity: 0.4; }
+.x7-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<main><div class="x7-gallery"><button type="button">Previous photo</button><button type="button">Next photo</button></div>
+<h1>Juniper Pullover</h1><a href="#reviews">4.6 (212 reviews)</a><p><span id="x7-price"></span></p>
+<div id="x7-one"></div>
+<a href="#size-guide">Size guide</a>
+<div class="x7-qty">Qty <button type="button">-</button><input value="1" aria-label="Quantity"><button type="button">+</button></div>
+<button type="button">Add to wishlist</button><p id="x7-stock"></p><button type="button" id="x7-buy"></button><p>Knitted pullover with ribbed cuffs.</p></main>
+<script>
+const pickers = {
+nativeRadios(host, p) {
+    host.innerHTML = `<fieldset class="${p.c}-set"><legend>${p.name}</legend>${p.values
+      .map((v, i) => `<label><input type="radio" name="${p.c}-${p.name}"${i === p.selected ? " checked" : ""}> ${v.label}</label>`)
+      .join("")}</fieldset>`;
+    host.querySelectorAll("input").forEach((el, i) => (el.onchange = () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"x7","options":[{"name":"Size","kind":"nativeRadios"}],"variants":[["XS",null,48,true],["S",null,52,true],["M",null,56,true],["L",null,60,true],["XL",null,64,false]],"from":48,"preselect":false,"delay":250,"soldOutAs":"button","money":"€#","buyText":"Add to basket"}, pickers);
+</script>
+</body>
+</html>

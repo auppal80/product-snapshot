@@ -1,0 +1,5499 @@
+[
+ {
+  "id": "01-color-ariaradios-size-links",
+  "name": "Alder Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Plum",
+     "Ink",
+     "Slate",
+     "Moss"
+    ],
+    "kind": "ariaRadios"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "links"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "7"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "8"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "9"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "10"
+    },
+    "price": 92,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "6"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "8"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "9"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "10"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "6"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "7"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "9"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "10"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "6"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "7"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "8"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "10"
+    },
+    "price": 104,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "[role=radio]",
+     "label": "text"
+    },
+    {
+     "host": "#x7-two",
+     "items": "a",
+     "label": "text"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ },
+ {
+  "id": "02-color-nativeradios-size-menu",
+  "name": "Alder Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "related",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Plum",
+     "Ink",
+     "Slate"
+    ],
+    "kind": "nativeRadios"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ],
+    "kind": "menu"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "Double"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "King"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "Single"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "King"
+    },
+    "price": 69,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "Single"
+    },
+    "price": 73,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "Double"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#shop-one",
+     "items": "input",
+     "label": "parent"
+    },
+    {
+     "host": "#shop-two",
+     "items": "li",
+     "label": "text"
+    }
+   ],
+   "price": "#shop-price",
+   "buy": "#shop-buy"
+  }
+ },
+ {
+  "id": "03-color-dropdown-size-thumbnails",
+  "name": "Alder Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "columns",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Clay",
+     "Plum",
+     "Ink"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ],
+    "kind": "thumbnails"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "20 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "28 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "15 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "28 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "15 L"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "20 L"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "20 L"
+    },
+    "price": 86,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "28 L"
+    },
+    "price": 86,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#prod-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#prod-two",
+     "items": "span",
+     "label": "alt"
+    }
+   ],
+   "price": "#prod-price",
+   "buy": "#prod-buy"
+  }
+ },
+ {
+  "id": "04-color-links-size-toggles",
+  "name": "Alder Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "offerFirst",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Plum",
+     "Ink",
+     "Clay"
+    ],
+    "kind": "links"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ],
+    "kind": "toggles"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "32"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "34"
+    },
+    "price": 29,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "36"
+    },
+    "price": 32,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "30"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "34"
+    },
+    "price": 33,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "36"
+    },
+    "price": 36,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "30"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "32"
+    },
+    "price": 37,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "36"
+    },
+    "price": 40,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#k-one",
+     "items": "a",
+     "label": "text"
+    },
+    {
+     "host": "#k-two",
+     "items": "button",
+     "label": "text"
+    }
+   ],
+   "price": "#k-price",
+   "buy": "#k-buy"
+  }
+ },
+ {
+  "id": "05-size-menu-color-dropdown",
+  "name": "Alder Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "popup",
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "kind": "menu"
+   },
+   {
+    "name": "Color",
+    "values": [
+     "Rust",
+     "Oat",
+     "Plum",
+     "Ink"
+    ],
+    "kind": "dropdown"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "XS",
+     "color": "Oat"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XS",
+     "color": "Plum"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XS",
+     "color": "Ink"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S",
+     "color": "Rust"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S",
+     "color": "Plum"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S",
+     "color": "Ink"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "M",
+     "color": "Rust"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "M",
+     "color": "Oat"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "M",
+     "color": "Ink"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "L",
+     "color": "Rust"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "L",
+     "color": "Oat"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "L",
+     "color": "Plum"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL",
+     "color": "Oat"
+    },
+    "price": 64,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL",
+     "color": "Plum"
+    },
+    "price": 64,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL",
+     "color": "Ink"
+    },
+    "price": 64,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#item-view-one",
+     "items": "li",
+     "label": "text"
+    },
+    {
+     "host": "#item-view-two",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    }
+   ],
+   "price": "#item-view-price",
+   "buy": "#item-view-buy"
+  }
+ },
+ {
+  "id": "06-color-dropdown-size-ariaradios",
+  "name": "Briar Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "divs",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Moss",
+     "Clay"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "ariaRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "7"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "8"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "9"
+    },
+    "price": 92,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "10"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "6"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "8"
+    },
+    "price": 96,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "9"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "10"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "6"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "7"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "9"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "10"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#zq-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#zq-two",
+     "items": "[role=radio]",
+     "label": "text"
+    }
+   ],
+   "price": "#zq-price",
+   "buy": "#zq-buy"
+  }
+ },
+ {
+  "id": "07-color-toggles-size-nativeradios",
+  "name": "Briar Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Slate",
+     "Moss",
+     "Clay",
+     "Plum"
+    ],
+    "kind": "toggles"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ],
+    "kind": "nativeRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "Double"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "King"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "Single"
+    },
+    "price": 69,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "King"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "Single"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "Double"
+    },
+    "price": 73,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "Double"
+    },
+    "price": 77,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "King"
+    },
+    "price": 77,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#pdp-one",
+     "items": "button",
+     "label": "text"
+    },
+    {
+     "host": "#pdp-two",
+     "items": "input",
+     "label": "parent"
+    }
+   ],
+   "price": "#pdp-price",
+   "buy": "#pdp-buy"
+  }
+ },
+ {
+  "id": "08-color-dropdown-size-links",
+  "name": "Briar Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "related",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Slate",
+     "Oat",
+     "Moss"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ],
+    "kind": "links"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "20 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "28 L"
+    },
+    "price": 77,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "15 L"
+    },
+    "price": 78,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "28 L"
+    },
+    "price": 81,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "15 L"
+    },
+    "price": 82,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "20 L"
+    },
+    "price": 85,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#x7-two",
+     "items": "a",
+     "label": "text"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ },
+ {
+  "id": "09-color-dropdown-size-menu",
+  "name": "Briar Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "columns",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Ink",
+     "Oat",
+     "Rust",
+     "Clay"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ],
+    "kind": "menu"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "32"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "34"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "36"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "30"
+    },
+    "price": 30,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "34"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "36"
+    },
+    "price": 30,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "30"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "32"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "36"
+    },
+    "price": 34,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "30"
+    },
+    "price": 38,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "32"
+    },
+    "price": 38,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "34"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#shop-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#shop-two",
+     "items": "li",
+     "label": "text"
+    }
+   ],
+   "price": "#shop-price",
+   "buy": "#shop-buy"
+  }
+ },
+ {
+  "id": "10-color-nativeradios-size-thumbnails",
+  "name": "Briar Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "offerFirst",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Ink",
+     "Rust",
+     "Slate"
+    ],
+    "kind": "nativeRadios"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "kind": "thumbnails"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "S"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "M"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "L"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "XL"
+    },
+    "price": 48,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "XS"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "M"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "L"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "XL"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "XS"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "S"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "L"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "XL"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#prod-one",
+     "items": "input",
+     "label": "parent"
+    },
+    {
+     "host": "#prod-two",
+     "items": "span",
+     "label": "alt"
+    }
+   ],
+   "price": "#prod-price",
+   "buy": "#prod-buy"
+  }
+ },
+ {
+  "id": "11-size-plainswatches-color-toggles",
+  "name": "Copse Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "popup",
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "plainSwatches"
+   },
+   {
+    "name": "Color",
+    "values": [
+     "Plum",
+     "Clay",
+     "Ink",
+     "Oat"
+    ],
+    "kind": "toggles"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "6",
+     "color": "Clay"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "6",
+     "color": "Ink"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "6",
+     "color": "Oat"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "7",
+     "color": "Plum"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "7",
+     "color": "Ink"
+    },
+    "price": 96,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "7",
+     "color": "Oat"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "8",
+     "color": "Plum"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "8",
+     "color": "Clay"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "8",
+     "color": "Oat"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "9",
+     "color": "Plum"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "9",
+     "color": "Clay"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "9",
+     "color": "Ink"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "10",
+     "color": "Clay"
+    },
+    "price": 108,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "10",
+     "color": "Ink"
+    },
+    "price": 108,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "10",
+     "color": "Oat"
+    },
+    "price": 108,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#k-one",
+     "items": "div[title]",
+     "label": "title"
+    },
+    {
+     "host": "#k-two",
+     "items": "button",
+     "label": "text"
+    }
+   ],
+   "price": "#k-price",
+   "buy": "#k-buy"
+  }
+ },
+ {
+  "id": "12-color-dropdown-size-dropdown",
+  "name": "Copse Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "divs",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Plum",
+     "Moss"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ],
+    "kind": "dropdown"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "Double"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "King"
+    },
+    "price": 68,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "Single"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "King"
+    },
+    "price": 72,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "Single"
+    },
+    "price": 73,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "Double"
+    },
+    "price": 76,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#item-view-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#item-view-two",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    }
+   ],
+   "price": "#item-view-price",
+   "buy": "#item-view-buy"
+  }
+ },
+ {
+  "id": "13-color-menu-size-ariaradios",
+  "name": "Copse Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "plain",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Rust",
+     "Plum",
+     "Moss",
+     "Ink"
+    ],
+    "kind": "menu"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ],
+    "kind": "ariaRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "20 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "28 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "15 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "28 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "15 L"
+    },
+    "price": 82,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "20 L"
+    },
+    "price": 82,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "20 L"
+    },
+    "price": 86,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "28 L"
+    },
+    "price": 86,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#zq-one",
+     "items": "li",
+     "label": "text"
+    },
+    {
+     "host": "#zq-two",
+     "items": "[role=radio]",
+     "label": "text"
+    }
+   ],
+   "price": "#zq-price",
+   "buy": "#zq-buy"
+  }
+ },
+ {
+  "id": "14-color-thumbnails-size-nativeradios",
+  "name": "Copse Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "related",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Slate",
+     "Clay",
+     "Plum"
+    ],
+    "kind": "thumbnails"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ],
+    "kind": "nativeRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "32"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "34"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "36"
+    },
+    "price": 26,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "30"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "34"
+    },
+    "price": 30,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "36"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "30"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "32"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "36"
+    },
+    "price": 34,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#pdp-one",
+     "items": "span",
+     "label": "alt"
+    },
+    {
+     "host": "#pdp-two",
+     "items": "input",
+     "label": "parent"
+    }
+   ],
+   "price": "#pdp-price",
+   "buy": "#pdp-buy"
+  }
+ },
+ {
+  "id": "15-color-dropdown-size-plainswatches",
+  "name": "Copse Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "columns",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Slate",
+     "Plum",
+     "Clay"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "kind": "plainSwatches"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "S"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "M"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "L"
+    },
+    "price": 48,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "XL"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "XS"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "M"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "L"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "XL"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "XS"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "S"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "L"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "XL"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "XS"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "S"
+    },
+    "price": 60,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "M"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "XL"
+    },
+    "price": 60,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#x7-two",
+     "items": "div[title]",
+     "label": "title"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ },
+ {
+  "id": "16-color-dropdown-size-menu",
+  "name": "Dapple Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "offerFirst",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Slate",
+     "Plum",
+     "Oat"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "menu"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "7"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "8"
+    },
+    "price": 95,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "9"
+    },
+    "price": 98,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "10"
+    },
+    "price": 101,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "6"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "8"
+    },
+    "price": 99,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "9"
+    },
+    "price": 102,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "10"
+    },
+    "price": 105,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "6"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "7"
+    },
+    "price": 103,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "9"
+    },
+    "price": 106,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "10"
+    },
+    "price": 109,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#shop-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#shop-two",
+     "items": "li",
+     "label": "text"
+    }
+   ],
+   "price": "#shop-price",
+   "buy": "#shop-buy"
+  }
+ },
+ {
+  "id": "17-size-ariaradios-color-thumbnails",
+  "name": "Dapple Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "popup",
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ],
+    "kind": "ariaRadios"
+   },
+   {
+    "name": "Color",
+    "values": [
+     "Moss",
+     "Rust",
+     "Clay",
+     "Oat"
+    ],
+    "kind": "thumbnails"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "Single",
+     "color": "Rust"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "Single",
+     "color": "Clay"
+    },
+    "price": 65,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "Single",
+     "color": "Oat"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "Double",
+     "color": "Moss"
+    },
+    "price": 69,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "Double",
+     "color": "Clay"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "Double",
+     "color": "Oat"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "King",
+     "color": "Moss"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "King",
+     "color": "Rust"
+    },
+    "price": 73,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "King",
+     "color": "Oat"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#prod-one",
+     "items": "[role=radio]",
+     "label": "text"
+    },
+    {
+     "host": "#prod-two",
+     "items": "span",
+     "label": "alt"
+    }
+   ],
+   "price": "#prod-price",
+   "buy": "#prod-buy"
+  }
+ },
+ {
+  "id": "18-color-dropdown-size-toggles",
+  "name": "Dapple Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "divs",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Ink",
+     "Oat",
+     "Moss"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ],
+    "kind": "toggles"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "20 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "28 L"
+    },
+    "price": 74,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "15 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "28 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "15 L"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "20 L"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#k-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#k-two",
+     "items": "button",
+     "label": "text"
+    }
+   ],
+   "price": "#k-price",
+   "buy": "#k-buy"
+  }
+ },
+ {
+  "id": "19-color-plainswatches-size-dropdown",
+  "name": "Dapple Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "plain",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Clay",
+     "Ink",
+     "Moss",
+     "Rust"
+    ],
+    "kind": "plainSwatches"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ],
+    "kind": "dropdown"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "32"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "34"
+    },
+    "price": 26,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "36"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "30"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "34"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "36"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "30"
+    },
+    "price": 34,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "32"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "36"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "30"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "32"
+    },
+    "price": 38,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "34"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#item-view-one",
+     "items": "div[title]",
+     "label": "title"
+    },
+    {
+     "host": "#item-view-two",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    }
+   ],
+   "price": "#item-view-price",
+   "buy": "#item-view-buy"
+  }
+ },
+ {
+  "id": "20-color-links-size-ariaradios",
+  "name": "Dapple Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Slate",
+     "Ink",
+     "Oat"
+    ],
+    "kind": "links"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "kind": "ariaRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "S"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "M"
+    },
+    "price": 51,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "L"
+    },
+    "price": 54,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "XL"
+    },
+    "price": 57,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "XS"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "M"
+    },
+    "price": 55,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "L"
+    },
+    "price": 58,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "XL"
+    },
+    "price": 61,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "XS"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "S"
+    },
+    "price": 59,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "L"
+    },
+    "price": 62,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "XL"
+    },
+    "price": 65,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#zq-one",
+     "items": "a",
+     "label": "text"
+    },
+    {
+     "host": "#zq-two",
+     "items": "[role=radio]",
+     "label": "text"
+    }
+   ],
+   "price": "#zq-price",
+   "buy": "#zq-buy"
+  }
+ },
+ {
+  "id": "21-color-dropdown-size-nativeradios",
+  "name": "Ember Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "columns",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Rust",
+     "Slate",
+     "Ink"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "nativeRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "7"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "8"
+    },
+    "price": 92,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "9"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "10"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "6"
+    },
+    "price": 96,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "8"
+    },
+    "price": 96,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "9"
+    },
+    "price": 96,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "10"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "6"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "7"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "9"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "10"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "6"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "7"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "8"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "10"
+    },
+    "price": 104,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#pdp-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#pdp-two",
+     "items": "input",
+     "label": "parent"
+    }
+   ],
+   "price": "#pdp-price",
+   "buy": "#pdp-buy"
+  }
+ },
+ {
+  "id": "22-color-thumbnails-size-plainswatches",
+  "name": "Ember Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "offerFirst",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Plum",
+     "Clay",
+     "Rust"
+    ],
+    "kind": "thumbnails"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ],
+    "kind": "plainSwatches"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "Double"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "King"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "Single"
+    },
+    "price": 69,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "King"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "Single"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "Double"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "span",
+     "label": "alt"
+    },
+    {
+     "host": "#x7-two",
+     "items": "div[title]",
+     "label": "title"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ },
+ {
+  "id": "23-size-toggles-color-links",
+  "name": "Ember Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "popup",
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ],
+    "kind": "toggles"
+   },
+   {
+    "name": "Color",
+    "values": [
+     "Moss",
+     "Plum",
+     "Oat",
+     "Slate"
+    ],
+    "kind": "links"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "15 L",
+     "color": "Plum"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "15 L",
+     "color": "Oat"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "15 L",
+     "color": "Slate"
+    },
+    "price": 74,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "20 L",
+     "color": "Moss"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "20 L",
+     "color": "Oat"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "20 L",
+     "color": "Slate"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "28 L",
+     "color": "Moss"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "28 L",
+     "color": "Plum"
+    },
+    "price": 82,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "28 L",
+     "color": "Slate"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#shop-one",
+     "items": "button",
+     "label": "text"
+    },
+    {
+     "host": "#shop-two",
+     "items": "a",
+     "label": "text"
+    }
+   ],
+   "price": "#shop-price",
+   "buy": "#shop-buy"
+  }
+ },
+ {
+  "id": "24-color-dropdown-size-thumbnails",
+  "name": "Ember Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "divs",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Plum",
+     "Moss"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ],
+    "kind": "thumbnails"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "32"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "34"
+    },
+    "price": 29,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "36"
+    },
+    "price": 32,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "30"
+    },
+    "price": 30,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "34"
+    },
+    "price": 33,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "36"
+    },
+    "price": 36,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "30"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "32"
+    },
+    "price": 37,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "36"
+    },
+    "price": 40,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#prod-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#prod-two",
+     "items": "span",
+     "label": "alt"
+    }
+   ],
+   "price": "#prod-price",
+   "buy": "#prod-buy"
+  }
+ },
+ {
+  "id": "25-color-ariaradios-size-toggles",
+  "name": "Ember Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "plain",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Rust",
+     "Clay",
+     "Plum",
+     "Moss"
+    ],
+    "kind": "ariaRadios"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "kind": "toggles"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "S"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "M"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "L"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "XL"
+    },
+    "price": 48,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "XS"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "M"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "L"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "XL"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "XS"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "S"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "L"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "XL"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "XS"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "S"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "M"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "XL"
+    },
+    "price": 60,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#k-one",
+     "items": "[role=radio]",
+     "label": "text"
+    },
+    {
+     "host": "#k-two",
+     "items": "button",
+     "label": "text"
+    }
+   ],
+   "price": "#k-price",
+   "buy": "#k-buy"
+  }
+ },
+ {
+  "id": "26-color-nativeradios-size-dropdown",
+  "name": "Fallow Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Rust",
+     "Oat",
+     "Plum"
+    ],
+    "kind": "nativeRadios"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "dropdown"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "7"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "8"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "9"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "10"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "6"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "8"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "9"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "10"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "6"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "7"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "9"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "10"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#item-view-one",
+     "items": "input",
+     "label": "parent"
+    },
+    {
+     "host": "#item-view-two",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    }
+   ],
+   "price": "#item-view-price",
+   "buy": "#item-view-buy"
+  }
+ },
+ {
+  "id": "27-color-dropdown-size-ariaradios",
+  "name": "Fallow Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "related",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Ink",
+     "Clay",
+     "Oat",
+     "Slate"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ],
+    "kind": "ariaRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "Double"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "King"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "Single"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "King"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "Single"
+    },
+    "price": 73,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "Double"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "Double"
+    },
+    "price": 77,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "King"
+    },
+    "price": 77,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#zq-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#zq-two",
+     "items": "[role=radio]",
+     "label": "text"
+    }
+   ],
+   "price": "#zq-price",
+   "buy": "#zq-buy"
+  }
+ },
+ {
+  "id": "28-color-links-size-nativeradios",
+  "name": "Fallow Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "offerFirst",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Ink",
+     "Slate",
+     "Clay"
+    ],
+    "kind": "links"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ],
+    "kind": "nativeRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "20 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "28 L"
+    },
+    "price": 77,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "15 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "28 L"
+    },
+    "price": 81,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "15 L"
+    },
+    "price": 82,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "20 L"
+    },
+    "price": 85,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#pdp-one",
+     "items": "a",
+     "label": "text"
+    },
+    {
+     "host": "#pdp-two",
+     "items": "input",
+     "label": "parent"
+    }
+   ],
+   "price": "#pdp-price",
+   "buy": "#pdp-buy"
+  }
+ },
+ {
+  "id": "29-size-menu-color-plainswatches",
+  "name": "Fallow Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "popup",
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ],
+    "kind": "menu"
+   },
+   {
+    "name": "Color",
+    "values": [
+     "Moss",
+     "Ink",
+     "Oat",
+     "Slate"
+    ],
+    "kind": "plainSwatches"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "30",
+     "color": "Ink"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "30",
+     "color": "Oat"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "30",
+     "color": "Slate"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "32",
+     "color": "Moss"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "32",
+     "color": "Oat"
+    },
+    "price": 30,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "32",
+     "color": "Slate"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "34",
+     "color": "Moss"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "34",
+     "color": "Ink"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "34",
+     "color": "Slate"
+    },
+    "price": 34,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "36",
+     "color": "Moss"
+    },
+    "price": 38,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "36",
+     "color": "Ink"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "36",
+     "color": "Oat"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "li",
+     "label": "text"
+    },
+    {
+     "host": "#x7-two",
+     "items": "div[title]",
+     "label": "title"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ },
+ {
+  "id": "30-color-dropdown-size-links",
+  "name": "Fallow Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "divs",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Clay",
+     "Rust"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "kind": "links"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "S"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "M"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "L"
+    },
+    "price": 48,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "XL"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "XS"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "M"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "L"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "XL"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "XS"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "S"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "L"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "XL"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#shop-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#shop-two",
+     "items": "a",
+     "label": "text"
+    }
+   ],
+   "price": "#shop-price",
+   "buy": "#shop-buy"
+  }
+ },
+ {
+  "id": "31-color-toggles-size-menu",
+  "name": "Gorse Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "plain",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Ink",
+     "Rust",
+     "Moss",
+     "Clay"
+    ],
+    "kind": "toggles"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "menu"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "7"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "8"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "9"
+    },
+    "price": 92,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "10"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "6"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "8"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "9"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "10"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "6"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "7"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "9"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "10"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "6"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "7"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "8"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "10"
+    },
+    "price": 104,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#prod-one",
+     "items": "button",
+     "label": "text"
+    },
+    {
+     "host": "#prod-two",
+     "items": "li",
+     "label": "text"
+    }
+   ],
+   "price": "#prod-price",
+   "buy": "#prod-buy"
+  }
+ },
+ {
+  "id": "32-color-dropdown-size-toggles",
+  "name": "Gorse Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Oat",
+     "Ink",
+     "Moss"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ],
+    "kind": "toggles"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "Double"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "King"
+    },
+    "price": 68,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "Single"
+    },
+    "price": 69,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "King"
+    },
+    "price": 72,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "Single"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "Double"
+    },
+    "price": 76,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#k-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#k-two",
+     "items": "button",
+     "label": "text"
+    }
+   ],
+   "price": "#k-price",
+   "buy": "#k-buy"
+  }
+ },
+ {
+  "id": "33-color-dropdown-size-dropdown",
+  "name": "Gorse Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "related",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Slate",
+     "Plum",
+     "Oat",
+     "Clay"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ],
+    "kind": "dropdown"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "20 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate",
+     "size": "28 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "15 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "28 L"
+    },
+    "price": 78,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "15 L"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "20 L"
+    },
+    "price": 82,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "20 L"
+    },
+    "price": 86,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay",
+     "size": "28 L"
+    },
+    "price": 86,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#item-view-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#item-view-two",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    }
+   ],
+   "price": "#item-view-price",
+   "buy": "#item-view-buy"
+  }
+ },
+ {
+  "id": "34-color-nativeradios-size-ariaradios",
+  "name": "Gorse Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "columns",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Moss",
+     "Plum",
+     "Rust"
+    ],
+    "kind": "nativeRadios"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ],
+    "kind": "ariaRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "32"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "34"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss",
+     "size": "36"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "30"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "34"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "36"
+    },
+    "price": 30,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "30"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "32"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust",
+     "size": "36"
+    },
+    "price": 34,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#zq-one",
+     "items": "input",
+     "label": "parent"
+    },
+    {
+     "host": "#zq-two",
+     "items": "[role=radio]",
+     "label": "text"
+    }
+   ],
+   "price": "#zq-price",
+   "buy": "#zq-buy"
+  }
+ },
+ {
+  "id": "35-size-plainswatches-color-nativeradios",
+  "name": "Gorse Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "popup",
+  "options": [
+   {
+    "name": "Size",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ],
+    "kind": "plainSwatches"
+   },
+   {
+    "name": "Color",
+    "values": [
+     "Clay",
+     "Moss",
+     "Plum",
+     "Slate"
+    ],
+    "kind": "nativeRadios"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "XS",
+     "color": "Moss"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XS",
+     "color": "Plum"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XS",
+     "color": "Slate"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S",
+     "color": "Clay"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S",
+     "color": "Plum"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S",
+     "color": "Slate"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "M",
+     "color": "Clay"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "M",
+     "color": "Moss"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "M",
+     "color": "Slate"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "L",
+     "color": "Clay"
+    },
+    "price": 60,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "L",
+     "color": "Moss"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "L",
+     "color": "Plum"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL",
+     "color": "Moss"
+    },
+    "price": 64,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL",
+     "color": "Plum"
+    },
+    "price": 64,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL",
+     "color": "Slate"
+    },
+    "price": 64,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#pdp-one",
+     "items": "div[title]",
+     "label": "title"
+    },
+    {
+     "host": "#pdp-two",
+     "items": "input",
+     "label": "parent"
+    }
+   ],
+   "price": "#pdp-price",
+   "buy": "#pdp-buy"
+  }
+ },
+ {
+  "id": "36-color-dropdown-size-plainswatches",
+  "name": "Heath Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "divs",
+  "options": [
+   {
+    "name": "Color",
+    "values": [
+     "Ink",
+     "Oat",
+     "Plum"
+    ],
+    "kind": "dropdown"
+   },
+   {
+    "name": "Size",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ],
+    "kind": "plainSwatches"
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "7"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "8"
+    },
+    "price": 95,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "9"
+    },
+    "price": 98,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink",
+     "size": "10"
+    },
+    "price": 101,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "6"
+    },
+    "price": 96,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "8"
+    },
+    "price": 99,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "9"
+    },
+    "price": 102,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat",
+     "size": "10"
+    },
+    "price": 105,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "6"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "7"
+    },
+    "price": 103,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "9"
+    },
+    "price": 106,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum",
+     "size": "10"
+    },
+    "price": 109,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    },
+    {
+     "host": "#x7-two",
+     "items": "div[title]",
+     "label": "title"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ },
+ {
+  "id": "37-color-menu",
+  "name": "Heath Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "plain",
+  "options": [
+   {
+    "name": "Color",
+    "kind": "menu",
+    "values": [
+     "Ink",
+     "Plum",
+     "Moss",
+     "Slate"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Ink"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Plum"
+    },
+    "price": 69,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss"
+    },
+    "price": 73,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate"
+    },
+    "price": 77,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#shop-one",
+     "items": "li",
+     "label": "text"
+    }
+   ],
+   "price": "#shop-price",
+   "buy": "#shop-buy"
+  }
+ },
+ {
+  "id": "38-color-thumbnails",
+  "name": "Heath Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Color",
+    "kind": "thumbnails",
+    "values": [
+     "Clay",
+     "Rust",
+     "Ink"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Clay"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust"
+    },
+    "price": 78,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#prod-one",
+     "items": "span",
+     "label": "alt"
+    }
+   ],
+   "price": "#prod-price",
+   "buy": "#prod-buy"
+  }
+ },
+ {
+  "id": "39-color-toggles",
+  "name": "Heath Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "related",
+  "options": [
+   {
+    "name": "Color",
+    "kind": "toggles",
+    "values": [
+     "Oat",
+     "Ink",
+     "Rust",
+     "Clay"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink"
+    },
+    "price": 30,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust"
+    },
+    "price": 34,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Clay"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#k-one",
+     "items": "button",
+     "label": "text"
+    }
+   ],
+   "price": "#k-price",
+   "buy": "#k-buy"
+  }
+ },
+ {
+  "id": "40-color-dropdown",
+  "name": "Heath Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "columns",
+  "options": [
+   {
+    "name": "Color",
+    "kind": "dropdown",
+    "values": [
+     "Moss",
+     "Slate",
+     "Ink"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Moss"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate"
+    },
+    "price": 52,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Ink"
+    },
+    "price": 56,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#item-view-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    }
+   ],
+   "price": "#item-view-price",
+   "buy": "#item-view-buy"
+  }
+ },
+ {
+  "id": "41-color-ariaradios",
+  "name": "Inlet Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "offerFirst",
+  "options": [
+   {
+    "name": "Color",
+    "kind": "ariaRadios",
+    "values": [
+     "Clay",
+     "Slate",
+     "Moss",
+     "Oat"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Clay"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate"
+    },
+    "price": 96,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss"
+    },
+    "price": 100,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Oat"
+    },
+    "price": 104,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#zq-one",
+     "items": "[role=radio]",
+     "label": "text"
+    }
+   ],
+   "price": "#zq-price",
+   "buy": "#zq-buy"
+  }
+ },
+ {
+  "id": "42-color-nativeradios",
+  "name": "Inlet Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "divs",
+  "options": [
+   {
+    "name": "Color",
+    "kind": "nativeRadios",
+    "values": [
+     "Oat",
+     "Rust",
+     "Slate"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Oat"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust"
+    },
+    "price": 69,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#pdp-one",
+     "items": "input",
+     "label": "parent"
+    }
+   ],
+   "price": "#pdp-price",
+   "buy": "#pdp-buy"
+  }
+ },
+ {
+  "id": "43-color-plainswatches",
+  "name": "Inlet Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "plain",
+  "options": [
+   {
+    "name": "Color",
+    "kind": "plainSwatches",
+    "values": [
+     "Plum",
+     "Rust",
+     "Slate",
+     "Moss"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "color": "Plum"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Rust"
+    },
+    "price": 78,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "color": "Slate"
+    },
+    "price": 82,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "color": "Moss"
+    },
+    "price": 86,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "div[title]",
+     "label": "title"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ },
+ {
+  "id": "44-size-links",
+  "name": "Inlet Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Size",
+    "kind": "links",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "30"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "32"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "34"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "36"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#shop-one",
+     "items": "a",
+     "label": "text"
+    }
+   ],
+   "price": "#shop-price",
+   "buy": "#shop-buy"
+  }
+ },
+ {
+  "id": "45-size-menu",
+  "name": "Inlet Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "related",
+  "options": [
+   {
+    "name": "Size",
+    "kind": "menu",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "XS"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "M"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "L"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL"
+    },
+    "price": 64,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#prod-one",
+     "items": "li",
+     "label": "text"
+    }
+   ],
+   "price": "#prod-price",
+   "buy": "#prod-buy"
+  }
+ },
+ {
+  "id": "46-size-thumbnails",
+  "name": "Juniper Trail Shoe",
+  "description": "Lightweight shoe for dry paths.",
+  "layout": "columns",
+  "options": [
+   {
+    "name": "Size",
+    "kind": "thumbnails",
+    "values": [
+     "6",
+     "7",
+     "8",
+     "9",
+     "10"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "6"
+    },
+    "price": 92,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "7"
+    },
+    "price": 96,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "8"
+    },
+    "price": 100,
+    "status": "out_of_stock"
+   },
+   {
+    "selected": {
+     "size": "9"
+    },
+    "price": 104,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "10"
+    },
+    "price": 108,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#k-one",
+     "items": "span",
+     "label": "alt"
+    }
+   ],
+   "price": "#k-price",
+   "buy": "#k-buy"
+  }
+ },
+ {
+  "id": "47-size-toggles",
+  "name": "Juniper Throw",
+  "description": "Woven throw with fringed ends.",
+  "layout": "offerFirst",
+  "options": [
+   {
+    "name": "Size",
+    "kind": "toggles",
+    "values": [
+     "Single",
+     "Double",
+     "King"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "Single"
+    },
+    "price": 65,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "Double"
+    },
+    "price": 69,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "King"
+    },
+    "price": 73,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#item-view-one",
+     "items": "button",
+     "label": "text"
+    }
+   ],
+   "price": "#item-view-price",
+   "buy": "#item-view-buy"
+  }
+ },
+ {
+  "id": "48-size-dropdown",
+  "name": "Juniper Backpack",
+  "description": "Roll-top backpack with a padded back.",
+  "layout": "popup",
+  "options": [
+   {
+    "name": "Size",
+    "kind": "dropdown",
+    "values": [
+     "15 L",
+     "20 L",
+     "28 L"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "15 L"
+    },
+    "price": 74,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "20 L"
+    },
+    "price": 78,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "28 L"
+    },
+    "price": 82,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#zq-one",
+     "items": "select option:not([value=''])",
+     "label": "text"
+    }
+   ],
+   "price": "#zq-price",
+   "buy": "#zq-buy"
+  }
+ },
+ {
+  "id": "49-size-ariaradios",
+  "name": "Juniper Belt",
+  "description": "Stitched belt with a plain buckle.",
+  "layout": "plain",
+  "options": [
+   {
+    "name": "Size",
+    "kind": "ariaRadios",
+    "values": [
+     "30",
+     "32",
+     "34",
+     "36"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "30"
+    },
+    "price": 26,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "32"
+    },
+    "price": 30,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "34"
+    },
+    "price": 34,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "36"
+    },
+    "price": 38,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#pdp-one",
+     "items": "[role=radio]",
+     "label": "text"
+    }
+   ],
+   "price": "#pdp-price",
+   "buy": "#pdp-buy"
+  }
+ },
+ {
+  "id": "50-size-nativeradios",
+  "name": "Juniper Pullover",
+  "description": "Knitted pullover with ribbed cuffs.",
+  "layout": "busy",
+  "options": [
+   {
+    "name": "Size",
+    "kind": "nativeRadios",
+    "values": [
+     "XS",
+     "S",
+     "M",
+     "L",
+     "XL"
+    ]
+   }
+  ],
+  "variants": [
+   {
+    "selected": {
+     "size": "XS"
+    },
+    "price": 48,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "S"
+    },
+    "price": 52,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "M"
+    },
+    "price": 56,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "L"
+    },
+    "price": 60,
+    "status": "in_stock"
+   },
+   {
+    "selected": {
+     "size": "XL"
+    },
+    "price": 64,
+    "status": "out_of_stock"
+   }
+  ],
+  "drive": {
+   "pickers": [
+    {
+     "host": "#x7-one",
+     "items": "input",
+     "label": "parent"
+    }
+   ],
+   "price": "#x7-price",
+   "buy": "#x7-buy"
+  }
+ }
+]

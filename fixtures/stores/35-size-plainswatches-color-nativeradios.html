@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gorse Pullover</title>
+<meta property="og:type" content="product">
+<meta property="og:title" content="Gorse Pullover">
+<meta property="og:description" content="Knitted pullover with ribbed cuffs.">
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.pdp-row { display: flex; gap: 6px; }
+.pdp-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.pdp-on, .active, .current { outline: 2px solid #000; }
+.pdp-off { opacity: 0.4; }
+.pdp-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<div class="pdp-overlay" role="dialog" aria-label="Newsletter"><p>Join our newsletter</p>
+<button type="button" onclick="this.parentElement.remove()">No thanks</button></div>
+<main><h1>Gorse Pullover</h1><p>Knitted pullover with ribbed cuffs.</p><p><del>USD 88.00</del> <span id="pdp-price"></span></p><div id="pdp-one"></div><div id="pdp-two"></div><p id="pdp-stock"></p><button type="button" id="pdp-buy"></button></main>
+<script>
+const pickers = {
+plainSwatches(host, p) {
+    const chosen = p.values[p.selected]?.label ?? "";
+    host.innerHTML = `<p class="${p.c}-cap">${p.name}: <b>${chosen}</b></p><div class="${p.c}-row">${p.values
+      .map((v, i) => `<div class="${p.c}-sw${i === p.selected ? ` ${p.c}-on` : ""}${v.soldOut ? ` ${p.c}-off` : ""}" title="${v.label}"></div>`)
+      .join("")}</div>`;
+    host.querySelectorAll("div[title]").forEach((el, i) => el.addEventListener("click", () => p.pick(i)));
+  },
+nativeRadios(host, p) {
+    host.innerHTML = `<fieldset class="${p.c}-set"><legend>${p.name}</legend>${p.values
+      .map((v, i) => `<label><input type="radio" name="${p.c}-${p.name}"${i === p.selected ? " checked" : ""}> ${v.label}</label>`)
+      .join("")}</fieldset>`;
+    host.querySelectorAll("input").forEach((el, i) => (el.onchange = () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"pdp","options":[{"name":"Size","kind":"plainSwatches"},{"name":"Color","kind":"nativeRadios"}],"variants":[["XS","Moss",48,true],["XS","Plum",48,true],["XS","Slate",48,true],["S","Clay",52,true],["S","Plum",52,true],["S","Slate",52,true],["M","Clay",56,true],["M","Moss",56,false],["M","Slate",56,true],["L","Clay",60,false],["L","Moss",60,true],["L","Plum",60,true],["XL","Moss",64,true],["XL","Plum",64,true],["XL","Slate",64,false]],"from":48,"preselect":false,"delay":250,"soldOutAs":"message","money":"USD #","buyText":"Add to basket"}, pickers);
+</script>
+</body>
+</html>

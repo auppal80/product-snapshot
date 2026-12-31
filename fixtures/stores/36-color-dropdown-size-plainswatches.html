@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Heath Trail Shoe</title>
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.x7-row { display: flex; gap: 6px; }
+.x7-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.x7-on, .active, .current { outline: 2px solid #000; }
+.x7-off { opacity: 0.4; }
+.x7-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<div><div><div class="x7-t">Heath Trail Shoe</div><div><div><div id="x7-one"></div><div id="x7-two"></div></div></div>
+<div><p><span id="x7-price"></span></p></div><div><div><p id="x7-stock"></p><button type="button" id="x7-buy"></button></div></div></div><div>Lightweight shoe for dry paths.</div></div>
+<script>
+const pickers = {
+dropdown(host, p) {
+    host.innerHTML = `<label class="${p.c}-field">${p.name}
+      <select name="${p.name.toLowerCase()}"><option value="">Choose a ${p.name.toLowerCase()}</option>${p.values
+        .map((v, i) => `<option value="${i + 1}"${i === p.selected ? " selected" : ""}>${v.label}${v.soldOut ? " - Sold out" : ""}</option>`)
+        .join("")}</select></label>`;
+    const select = /** @type {HTMLSelectElement} */ (host.querySelector("select"));
+    select.onchange = () => p.pick(select.selectedIndex - 1);
+  },
+plainSwatches(host, p) {
+    const chosen = p.values[p.selected]?.label ?? "";
+    host.innerHTML = `<p class="${p.c}-cap">${p.name}: <b>${chosen}</b></p><div class="${p.c}-row">${p.values
+      .map((v, i) => `<div class="${p.c}-sw${i === p.selected ? ` ${p.c}-on` : ""}${v.soldOut ? ` ${p.c}-off` : ""}" title="${v.label}"></div>`)
+      .join("")}</div>`;
+    host.querySelectorAll("div[title]").forEach((el, i) => el.addEventListener("click", () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"x7","options":[{"name":"Color","kind":"dropdown"},{"name":"Size","kind":"plainSwatches"}],"variants":[["Ink","7",92,true],["Ink","8",95,true],["Ink","9",98,true],["Ink","10",101,true],["Oat","6",96,false],["Oat","8",99,true],["Oat","9",102,true],["Oat","10",105,true],["Plum","6",100,false],["Plum","7",103,false],["Plum","9",106,true],["Plum","10",109,false]],"from":92,"preselect":true,"delay":0,"soldOutAs":"button","money":"$#","buyText":"Add to cart"}, pickers);
+</script>
+</body>
+</html>

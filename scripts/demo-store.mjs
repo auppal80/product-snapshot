@@ -1,3 +1,4 @@
+import { readdirSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
 
@@ -11,6 +12,11 @@ export const PAGES = [
   "dropdown-store",
   "no-product",
 ];
+
+/** The 50 generated pages, such as "stores/01-color-ariaradios-size-menu". */
+export const STORE_PAGES = readdirSync(new URL("../fixtures/stores/", import.meta.url))
+  .filter((file) => file.endsWith(".html"))
+  .map((file) => `stores/${file.slice(0, -".html".length)}`);
 
 /**
  * Serves the synthetic storefront pages on localhost.
@@ -31,7 +37,7 @@ export async function startDemoStore(port = 0) {
       await new Promise((resolve) => setTimeout(resolve, 600)); // slow on purpose
       return void response.writeHead(200, { "content-type": "application/json" }).end(JSON.stringify({ available, price }));
     }
-    if (!PAGES.includes(path.slice(1))) return void response.writeHead(404).end();
+    if (![...PAGES, ...STORE_PAGES].includes(path.slice(1))) return void response.writeHead(404).end();
     const html = await readFile(new URL(`../fixtures${path}.html`, import.meta.url));
     response.writeHead(200, { "content-type": "text/html; charset=utf-8" }).end(html);
   });

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dapple Belt</title>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Product","name":"Dapple Belt","description":"Stitched belt with a plain buckle.","offers":{"@type":"AggregateOffer","lowPrice":26,"priceCurrency":"USD"}}</script>
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.item-view-row { display: flex; gap: 6px; }
+.item-view-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.item-view-on, .active, .current { outline: 2px solid #000; }
+.item-view-off { opacity: 0.4; }
+.item-view-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<main><h1>Dapple Belt</h1><p>Stitched belt with a plain buckle.</p>
+<p><span id="item-view-price"></span></p><div id="item-view-one"></div><div id="item-view-two"></div><p id="item-view-stock"></p><button type="button" id="item-view-buy"></button></main>
+<script>
+const pickers = {
+plainSwatches(host, p) {
+    const chosen = p.values[p.selected]?.label ?? "";
+    host.innerHTML = `<p class="${p.c}-cap">${p.name}: <b>${chosen}</b></p><div class="${p.c}-row">${p.values
+      .map((v, i) => `<div class="${p.c}-sw${i === p.selected ? ` ${p.c}-on` : ""}${v.soldOut ? ` ${p.c}-off` : ""}" title="${v.label}"></div>`)
+      .join("")}</div>`;
+    host.querySelectorAll("div[title]").forEach((el, i) => el.addEventListener("click", () => p.pick(i)));
+  },
+dropdown(host, p) {
+    host.innerHTML = `<label class="${p.c}-field">${p.name}
+      <select name="${p.name.toLowerCase()}"><option value="">Choose a ${p.name.toLowerCase()}</option>${p.values
+        .map((v, i) => `<option value="${i + 1}"${i === p.selected ? " selected" : ""}>${v.label}${v.soldOut ? " - Sold out" : ""}</option>`)
+        .join("")}</select></label>`;
+    const select = /** @type {HTMLSelectElement} */ (host.querySelector("select"));
+    select.onchange = () => p.pick(select.selectedIndex - 1);
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"item-view","options":[{"name":"Color","kind":"plainSwatches"},{"name":"Size","kind":"dropdown"}],"variants":[["Clay","32",26,true],["Clay","34",26,false],["Clay","36",26,true],["Ink","30",30,true],["Ink","34",30,true],["Ink","36",30,true],["Moss","30",34,false],["Moss","32",34,true],["Moss","36",34,true],["Rust","30",38,false],["Rust","32",38,true],["Rust","34",38,false]],"from":26,"preselect":false,"delay":0,"soldOutAs":"message","money":"USD #","buyText":"Add to bag"}, pickers);
+</script>
+</body>
+</html>

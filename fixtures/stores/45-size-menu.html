@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Inlet Pullover</title>
+<style>
+body { font: 16px sans-serif; margin: 2rem; }
+.prod-row { display: flex; gap: 6px; }
+.prod-sw { width: 32px; height: 32px; border: 1px solid #888; cursor: pointer; }
+.prod-on, .active, .current { outline: 2px solid #000; }
+.prod-off { opacity: 0.4; }
+.prod-overlay { position: fixed; inset: 0; background: #fffc; padding: 4rem; }
+</style>
+</head>
+<body>
+<main><section><h1>Inlet Pullover</h1><p><span id="prod-price"></span></p><div id="prod-one"></div><p id="prod-stock"></p><button type="button" id="prod-buy"></button></section>
+<section><h2>Goes well with</h2>
+<article><h3>Plain Tote</h3><p>$12.00</p><button type="button">Add to cart</button></article>
+<article><h3>Wool Laces</h3><p>$4.00</p><button type="button" disabled>Sold out</button></article></section>
+<p>Knitted pullover with ribbed cuffs.</p></main>
+<script>
+const pickers = {
+menu(host, p) {
+    const chosen = p.values[p.selected]?.label ?? `Select ${p.name.toLowerCase()}`;
+    host.innerHTML = `<div class="${p.c}-menu"><span>${p.name}</span> <button type="button" aria-expanded="false">${chosen}</button><ul hidden>${p.values
+      .map((v) => `<li>${v.label}${v.soldOut ? " (Sold out)" : ""}</li>`)
+      .join("")}</ul></div>`;
+    const button = /** @type {HTMLElement} */ (host.querySelector("button"));
+    const list = /** @type {HTMLElement} */ (host.querySelector("ul"));
+    button.onclick = () => {
+      list.hidden = !list.hidden;
+      button.setAttribute("aria-expanded", String(!list.hidden));
+    };
+    host.querySelectorAll("li").forEach((el, i) => (el.onclick = () => p.pick(i)));
+  }
+};
+function runPage(shop, pickers) {
+  const find = (/** @type {string} */ id) => /** @type {any} */ (document.getElementById(`${shop.c}-${id}`));
+  const [first, second] = shop.options;
+  const firstValues = [...new Set(shop.variants.map((/** @type {any[]} */ v) => v[0]))];
+  let a = shop.preselect ? 0 : -1;
+  let b = shop.preselect ? 0 : -1;
+
+  const choicesFor = (/** @type {number} */ index) =>
+    shop.variants.filter((/** @type {any[]} */ v) => v[0] === firstValues[index]);
+
+  function draw() {
+    pickers[first.kind]?.(find("one"), {
+      name: first.name,
+      c: shop.c,
+      selected: a,
+      values: firstValues.map((label) => ({
+        label,
+        soldOut: shop.variants.every((/** @type {any[]} */ v) => v[0] !== label || !v[3]),
+      })),
+      pick(index) {
+        a = index;
+        b = shop.preselect ? 0 : -1; // The second list belongs to the first choice, so start it again.
+        update();
+      },
+    });
+    if (second) {
+      pickers[second.kind]?.(find("two"), {
+        name: second.name,
+        c: shop.c,
+        selected: b,
+        values: choicesFor(a).map((/** @type {any[]} */ v) => ({ label: v[1], soldOut: !v[3] })),
+        pick(index) {
+          b = index;
+          update();
+        },
+      });
+      find("two").hidden = a < 0;
+    }
+    const chosen = second ? choicesFor(a)[b] : choicesFor(a)[0];
+    const buy = find("buy");
+    buy.disabled = !chosen || !chosen[3];
+    buy.textContent = !chosen ? "Select options" : chosen[3] || shop.soldOutAs === "message" ? shop.buyText : "Sold out";
+    find("price").textContent = shop.money.replace("#", (chosen ? chosen[2] : shop.from).toFixed(2));
+    if (shop.soldOutAs === "message") {
+      find("stock").textContent = !chosen ? "" : chosen[3] ? "In stock" : "Out of stock";
+    }
+  }
+  const update = () => (shop.delay ? setTimeout(draw, shop.delay) : draw());
+  draw();
+}
+runPage({"c":"prod","options":[{"name":"Size","kind":"menu"}],"variants":[["XS",null,48,true],["S",null,52,true],["M",null,56,true],["L",null,60,true],["XL",null,64,false]],"from":48,"preselect":true,"delay":250,"soldOutAs":"message","money":"£#","buyText":"Add to cart"}, pickers);
+</script>
+</body>
+</html>
